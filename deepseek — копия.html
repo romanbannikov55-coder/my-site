@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Модульные бани — производство в России</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================================================
+           RESET & BASE
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text: #f5f5f7;
+            --text2: rgba(255, 255, 255, 0.6);
+            --text3: rgba(255, 255, 255, 0.3);
+            --card: rgba(20, 18, 16, 0.75);
+            --card-hover: rgba(30, 26, 22, 0.85);
+            --border: rgba(255, 255, 255, 0.06);
+            --shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 16px 50px rgba(0, 0, 0, 0.7);
+            --glass: rgba(10, 8, 6, 0.8);
+            --dark: #f5f5f7;
+            --light: #0a0a0c;
+            --theme-bg: rgba(255, 255, 255, 0.12);
+            --theme-dot: #f5f5f7;
+            --slider-overlay: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.6) 100%);
+            --form-bg: rgba(20, 18, 16, 0.7);
+            --form-text: #ffffff;
+            --form-text2: rgba(255, 255, 255, 0.5);
+            --input-bg: rgba(255, 255, 255, 0.06);
+            --input-border: rgba(255, 255, 255, 0.08);
+            --input-text: #ffffff;
+            --input-placeholder: rgba(255, 255, 255, 0.3);
+            --btn-bg: #ffffff;
+            --btn-text: #000000;
+            --transition: 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        /* ============================================================
+           ФОН — ЗАФИКСИРОВАННОЕ ТЁМНОЕ ДЕРЕВО
+           ============================================================ */
+        html {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100%;
+            
+            background-image: url("фон.jpg");
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-color: #1a0e08;
+
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            transition: background-image 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        /* ===== ФОНЫ ДЛЯ КАЖДОЙ СТРАНИЦЫ ===== */
+        body[data-page="home"] {
+            background-image: url("фон.jpg");
+        }
+        body[data-page="catalog"] {
+            background-image: url("фон2.jpg");
+        }
+        body[data-page="production"] {
+            background-image: url("фон3.jpg");
+        }
+        body[data-page="reviews"] {
+            background-image: url("фон4.jpg");
+        }
+        body[data-page="contacts"] {
+            background-image: url("фон5.jpg");
+        }
+
+        /* Обёртка для всего контента — прозрачный фон */
+        .site-wrapper {
+            background: rgba(0, 0, 0, 0.25);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            background: none;
+        }
+
+        /* ============================================================
+           ANIMATIONS
+           ============================================================ */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(32px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -20px) scale(1.1); }
+            50% { transform: translate(-20px, 30px) scale(0.9); }
+            75% { transform: translate(20px, 20px) scale(1.05); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(32px) scale(0.97);
+            transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .animate-on-scroll.delay-1 { transition-delay: 0.08s; }
+        .animate-on-scroll.delay-2 { transition-delay: 0.16s; }
+        .animate-on-scroll.delay-3 { transition-delay: 0.24s; }
+        .animate-on-scroll.delay-4 { transition-delay: 0.32s; }
+        .animate-on-scroll.delay-5 { transition-delay: 0.40s; }
+
+        /* ============================================================
+           HEADER (стеклянный)
+           ============================================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 14px 0;
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(10, 8, 6, 0.9);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.02em;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            flex-shrink: 0;
+        }
+        .logo:hover { opacity: 0.7; }
+        .logo span { font-weight: 300; opacity: 0.4; }
+        .logo small {
+            display: block;
+            font-size: 10px;
+            font-weight: 400;
+            opacity: 0.4;
+            letter-spacing: 0.2px;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #fff;
+            align-items: center;
+            letter-spacing: 0.2px;
+        }
+        .nav-links a {
+            opacity: 0.5;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #fff;
+            transition: width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { opacity: 1; }
+        .nav-links a.active {
+            opacity: 1;
+        }
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-phone {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            transition: all 0.3s;
+            letter-spacing: 0.2px;
+        }
+        .header-phone:hover { opacity: 0.5; }
+
+        .header-cart {
+            position: relative;
+            color: #fff;
+            padding: 4px;
+            transition: all 0.3s;
+            opacity: 0.5;
+            display: flex;
+            align-items: center;
+        }
+        .header-cart:hover { opacity: 1; transform: scale(1.05); }
+        .header-cart .count {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            font-size: 9px;
+            font-weight: 700;
+            background: #fff;
+            color: #000;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: var(--theme-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+        }
+        .theme-toggle .dot {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: var(--theme-dot);
+            border-radius: 50%;
+            transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        [data-theme="light"] .theme-toggle .dot { left: 22px; }
+        .theme-toggle .icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            line-height: 1;
+            transition: opacity 0.4s;
+            color: #fff;
+        }
+        .theme-toggle .icon-sun { left: 5px; opacity: 0.3; }
+        .theme-toggle .icon-moon { right: 5px; opacity: 1; }
+        [data-theme="light"] .theme-toggle .icon-sun { opacity: 1; }
+        [data-theme="light"] .theme-toggle .icon-moon { opacity: 0.3; }
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4.5px;
+            padding: 4px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: #fff;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            max-width: 85%;
+            height: 100vh;
+            background: rgba(10, 8, 6, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 80px 28px 30px;
+            transition: right 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+            z-index: 999;
+            box-shadow: -4px 0 40px rgba(0, 0, 0, 0.5);
+            flex-direction: column;
+            gap: 2px;
+            border-left: 1px solid var(--border);
+            overflow-y: auto;
+        }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu .mobile-link {
+            font-size: 16px;
+            font-weight: 500;
+            color: #fff;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.6;
+        }
+        .mobile-menu .mobile-link:hover { opacity: 1; padding-left: 6px; }
+        .mobile-menu .mobile-link.active {
+            opacity: 1;
+        }
+        .mobile-menu .mobile-phone {
+            font-size: 15px;
+            font-weight: 600;
+            padding: 16px 0;
+            margin-top: 6px;
+            border-bottom: 1px solid var(--border);
+            display: block;
+            opacity: 0.7;
+            color: #fff;
+        }
+        .mobile-menu .mobile-cart {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            opacity: 0.6;
+            color: #fff;
+        }
+        .mobile-menu .mobile-cart:hover { opacity: 1; }
+        .mobile-menu .mobile-theme {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+            font-weight: 500;
+            opacity: 0.6;
+            cursor: pointer;
+            color: #fff;
+        }
+        .mobile-menu .mobile-theme:hover { opacity: 1; }
+
+        /* ============================================================
+           BACK TO TOP
+           ============================================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            border: 1px solid var(--border);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-to-top:hover {
+            transform: translateY(-4px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ============================================================
+           PAGES
+           ============================================================ */
+        .page-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .page-content.active {
+            display: block;
+            opacity: 1;
+            animation: fadeInUp 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+        }
+
+        /* ============================================================
+           SLIDER
+           ============================================================ */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 600px;
+            max-height: 900px;
+            overflow: hidden;
+            border-radius: 0 0 24px 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-slider .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            z-index: 0;
+        }
+        .hero-slider .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        
+        /* --- Базовый зум для всех слайдов --- */
+        .hero-slider .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Заполняет весь экран */
+            display: block;
+            transform: scale(1.1); /* Стартовое приближение для эффекта */
+            transition: transform 10s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .hero-slider .slide.active img {
+            transform: scale(1); /* Конечное положение для обычных слайдов */
+        }
+
+        /* --- СПЕЦИАЛЬНЫЙ ЭФФЕКТ ДЛЯ ВТОРОГО СЛАЙДА (СИЛЬНОЕ ОТДАЛЕНИЕ) --- */
+        .hero-slider .slide.zoom-out img {
+            object-fit: cover; /* Обязательно для ширины! */
+            transform: scale(1.4); /* На старте зум еще сильнее */
+        }
+        .hero-slider .slide.zoom-out.active img {
+            transform: scale(0.75); /* В конце отъезжает очень далеко (эффект камеры) */
+        }
+
+        .hero-slider .slide .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--slider-overlay);
+            z-index: 1;
+        }
+
+        .hero-slider .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+            color: #ffffff;
+            width: 90%;
+            max-width: 700px;
+            padding: 20px;
+        }
+
+        .hero-slider .slide-content .tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 5px 16px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+            transition-delay: 0.1s;
+        }
+        .hero-slider .slide.active .slide-content .tag {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-slider .slide-content h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+            transition-delay: 0.2s;
+        }
+        .hero-slider .slide.active .slide-content h1 {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-slider .slide-content h1 span {
+            color: rgba(255, 255, 255, 0.25);
+            font-weight: 300;
+        }
+
+        .hero-slider .slide-content p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.4);
+            max-width: 480px;
+            margin: 0 auto 28px;
+            font-weight: 300;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+            transition-delay: 0.3s;
+        }
+        .hero-slider .slide.active .slide-content p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-slider .slide-content .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+            transition-delay: 0.4s;
+        }
+        .hero-slider .slide.active .slide-content .btn-group {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-slider .slide-content .btn {
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            font-family: inherit;
+            display: inline-block;
+            letter-spacing: 0.2px;
+        }
+        .hero-slider .slide-content .btn-primary {
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        .hero-slider .slide-content .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+        .hero-slider .slide-content .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            box-shadow: none;
+        }
+        .hero-slider .slide-content .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 20px;
+            transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-50%) scale(1.08);
+        }
+        .slider-btn.prev { left: 20px; }
+        .slider-btn.next { right: 20px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+        }
+        .slider-dots .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            padding: 0;
+        }
+        .slider-dots .dot.active {
+            background: #ffffff;
+            transform: scale(1.4);
+            animation: pulse 2.5s infinite;
+        }
+        .slider-dots .dot:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.2);
+        }
+
+        /* ============================================================
+           FEATURES
+           ============================================================ */
+        .features-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 14px;
+            margin-top: -36px;
+            position: relative;
+            z-index: 3;
+            padding: 0 20px;
+        }
+
+        .feature-item {
+            background: rgba(10, 8, 6, 0.5);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--border);
+            padding: 24px 14px 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+            box-shadow: var(--shadow);
+        }
+        .feature-item:hover {
+            transform: translateY(-6px) scale(1.01);
+            background: rgba(20, 18, 16, 0.7);
+            box-shadow: var(--shadow-hover);
+        }
+        .feature-item h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 0.1px;
+            margin-bottom: 3px;
+        }
+        .feature-item p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0;
+        }
+
+        /* ============================================================
+           CATALOG
+           ============================================================ */
+        .section-title {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-align: center;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+        .section-title span {
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 300;
+        }
+        .section-sub {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 16px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: rgba(10, 8, 6, 0.5);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: var(--shadow-hover);
+            background: rgba(20, 18, 16, 0.7);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 3px 12px;
+            border-radius: 30px;
+            z-index: 2;
+        }
+        .product-badge.green {
+            background: rgba(45, 106, 79, 0.8);
+        }
+
+        .product-body {
+            padding: 18px 22px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-body h3 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #fff;
+        }
+        .product-body .desc {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .product-body .specs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .product-body .specs span {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .product-price .current {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .product-price .old {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: line-through;
+        }
+        .product-price .btn-add {
+            margin-left: auto;
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 7px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            font-family: inherit;
+            letter-spacing: 0.2px;
+        }
+        .product-price .btn-add:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.04);
+        }
+
+        /* ============================================================
+           STEPS
+           ============================================================ */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 22px 10px;
+            border-radius: 14px;
+            background: rgba(10, 8, 6, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #fff;
+            transform: scaleX(0);
+            transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .step:hover::before {
+            transform: scaleX(1);
+        }
+        .step:hover {
+            background: rgba(20, 18, 16, 0.6);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+        }
+        .step .num {
+            font-size: 24px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.1);
+            display: block;
+            line-height: 1;
+        }
+        .step h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            margin-top: 3px;
+        }
+        .step p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 2px;
+        }
+
+        /* ============================================================
+           FORM
+           ============================================================ */
+        .form-section {
+            background: rgba(10, 8, 6, 0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 48px 0;
+            margin-bottom: 60px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatBg 14s ease-in-out infinite;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-grid h2 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+        .form-grid h2 span {
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 300;
+        }
+
+        .form-grid p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .form-group input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--input-text);
+            font-family: inherit;
+            font-size: 14px;
+            min-width: 180px;
+            transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .form-group input::placeholder {
+            color: var(--input-placeholder);
+        }
+        .form-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.01);
+        }
+
+        .form-group .btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            letter-spacing: 0.2px;
+        }
+        .form-group .btn:hover {
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-section .privacy {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.25);
+            margin-top: 10px;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        footer {
+            background: rgba(10, 8, 6, 0.6);
+            backdrop-filter: blur(20px);
+            padding: 36px 0 28px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        footer .logo {
+            font-size: 17px;
+            display: inline-block;
+            margin-bottom: 14px;
+            transition: all 0.3s;
+        }
+        footer .logo:hover { opacity: 0.7; }
+
+        footer .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        footer .footer-social a {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s;
+            padding: 5px 14px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        footer .footer-social a:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-2px);
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            flex-wrap: wrap;
+        }
+        footer .footer-links a {
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        footer .footer-links a:hover {
+            color: #fff;
+        }
+
+        footer p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .features-row { grid-template-columns: repeat(3, 1fr); }
+            .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero-slider .slide-content h1 { font-size: 40px; }
+        }
+
+        @media (max-width: 820px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu { display: flex; }
+            .header-phone { font-size: 12px; }
+            .theme-toggle { width: 38px; height: 20px; }
+            .theme-toggle .dot { width: 14px; height: 14px; top: 2px; left: 2px; }
+            [data-theme="light"] .theme-toggle .dot { left: 20px; }
+            .theme-toggle .icon { font-size: 9px; }
+        }
+
+        @media (max-width: 768px) {
+            .site-wrapper { padding-top: 70px; }
+            .hero-slider { height: 80vh; min-height: 480px; border-radius: 0; }
+            .hero-slider .slide-content h1 { font-size: 30px; }
+            .hero-slider .slide-content p { font-size: 15px; }
+            .slider-btn { width: 36px; height: 36px; font-size: 16px; }
+            .slider-btn.prev { left: 12px; }
+            .slider-btn.next { right: 12px; }
+            .slider-dots { bottom: 24px; }
+            .features-row { grid-template-columns: 1fr 1fr; margin-top: -16px; }
+            .catalog-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr 1fr; }
+            .form-grid { grid-template-columns: 1fr; text-align: center; }
+            .form-group { flex-direction: column; }
+            .form-group input { min-width: auto; }
+            .section-title { font-size: 26px; }
+            
+            /* На мобилках зум делаем чуть меньше, чтобы не было слишком пусто */
+            .hero-slider .slide.zoom-out img {
+                transform: scale(1.3);
+            }
+            .hero-slider .slide.zoom-out.active img {
+                transform: scale(0.85);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .site-wrapper { padding-top: 60px; }
+            .header-phone { display: none; }
+            .logo { font-size: 16px; }
+            .logo small { font-size: 8px; }
+            .hero-slider { height: 70vh; min-height: 380px; }
+            .hero-slider .slide-content h1 { font-size: 22px; }
+            .hero-slider .slide-content p { font-size: 13px; }
+            .slider-btn { width: 28px; height: 28px; font-size: 13px; }
+            .hero-slider .slide-content .btn-group { flex-direction: column; align-items: center; }
+            .hero-slider .slide-content .btn { padding: 10px 24px; font-size: 12px; width: 100%; max-width: 220px; }
+            .features-row { grid-template-columns: 1fr; margin-top: 0; gap: 10px; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 20px; }
+            footer .footer-social a span { display: none; }
+            .back-to-top { bottom: 16px; right: 16px; width: 36px; height: 36px; font-size: 14px; }
+            .form-grid h2 { font-size: 24px; }
+            
+            .hero-slider .slide.zoom-out img {
+                transform: scale(1.2);
+            }
+            .hero-slider .slide.zoom-out.active img {
+                transform: scale(0.9);
+            }
+        }
+    </style>
+</head>
+<body data-page="home">
+
+    <!-- ============================================================
+    ОБЁРТКА ВСЕГО КОНТЕНТА
+    ============================================================ -->
+    <div class="site-wrapper">
+
+        <!-- ============================================================
+        HEADER
+        ============================================================ -->
+        <header>
+            <div class="container nav-flex">
+
+                <div class="logo" onclick="showPage('home')">
+                    Модульные<span>Бани</span>
+                    <small>производство в России</small>
+                </div>
+
+                <nav>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a class="active" data-page="home" onclick="showPage('home')">Главная</a></li>
+                        <li><a data-page="catalog" onclick="showPage('catalog')">Каталог</a></li>
+                        <li><a data-page="production" onclick="showPage('production')">Производство</a></li>
+                        <li><a data-page="reviews" onclick="showPage('reviews')">Отзывы</a></li>
+                        <li><a data-page="contacts" onclick="showPage('contacts')">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+
+                    <a href="tel:+78005553535" class="header-phone">8 (800) 555-35-35</a>
+
+                    <button class="header-cart" onclick="alert('Корзина')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        </svg>
+                        <span class="count" id="cartCount">0</span>
+                    </button>
+
+                    <div class="theme-toggle" id="themeToggle" title="Переключить тему">
+                        <span class="icon icon-sun">☀</span>
+                        <span class="icon icon-moon">☽</span>
+                        <div class="dot"></div>
+                    </div>
+
+                    <button class="hamburger" id="hamburgerBtn" aria-label="Меню">
+                        <span></span><span></span><span></span>
+                    </button>
+
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ============================================================
+        MOBILE MENU
+        ============================================================ -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a class="mobile-link active" data-page="home" onclick="showPage('home'); closeMobile()">Главная</a>
+            <a class="mobile-link" data-page="catalog" onclick="showPage('catalog'); closeMobile()">Каталог</a>
+            <a class="mobile-link" data-page="production" onclick="showPage('production'); closeMobile()">Производство</a>
+            <a class="mobile-link" data-page="reviews" onclick="showPage('reviews'); closeMobile()">Отзывы</a>
+            <a class="mobile-link" data-page="contacts" onclick="showPage('contacts'); closeMobile()">Контакты</a>
+
+            <a class="mobile-cart" onclick="alert('Корзина'); closeMobile()">
+                Корзина
+                <span style="margin-left:auto; background:rgba(255,255,255,0.06); padding:0 12px; border-radius:30px; font-size:12px; font-weight:400;" id="mobileCartCount">0</span>
+            </a>
+
+            <div class="mobile-theme" onclick="toggleTheme(); closeMobile()">
+                <span id="mobileThemeIcon">☽</span>
+                <span id="mobileThemeText">Тёмная тема</span>
+            </div>
+
+            <a href="tel:+78005553535" class="mobile-phone">8 (800) 555-35-35</a>
+        </div>
+
+        <!-- ============================================================
+        BACK TO TOP
+        ============================================================ -->
+        <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
+
+        <!-- ============================================================
+        HOME
+        ============================================================ -->
+        <div id="home" class="page-content active" style="padding-top:0;">
+
+            <!-- SLIDER -->
+            <section class="hero-slider" id="heroSlider">
+
+                <!-- СЛАЙД 1 -->
+                <div class="slide active" data-index="0">
+                    <img src="1.jpg" alt="Модульная баня" />
+                    <div class="overlay"></div>
+                    <div class="slide-content">
+                        <span class="tag">Скидки до 40%</span>
+                        <h1>Баня под ключ<br />за <span>1–3 дня</span></h1>
+                        <p>Собственное производство. Доставка и монтаж по всей России. Гарантия 15 лет.</p>
+                        <div class="btn-group">
+                            <a href="#" class="btn btn-primary" onclick="showPage('catalog')">Выбрать баню</a>
+                            <a href="#" class="btn btn-outline">Получить каталог</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- СЛАЙД 2 — СИЛЬНЫЙ ЗУМ И ОТДАЛЕНИЕ НА ВСЮ ШИРИНУ -->
+                <div class="slide zoom-out" data-index="1">
+                    <img src="2.jpg" alt="Интерьер парной" />
+                    <div class="overlay"></div>
+                    <div class="slide-content">
+                        <span class="tag">Натуральное дерево</span>
+                        <h1>Настоящая <span>русская</span> парная</h1>
+                        <p>Печь-каменка, удобные полки, продуманная вентиляция.</p>
+                        <div class="btn-group">
+                            <a href="#" class="btn btn-primary" onclick="showPage('catalog')">Смотреть модели</a>
+                            <a href="#" class="btn btn-outline">Узнать цену</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- СЛАЙД 3 -->
+                <div class="slide" data-index="2">
+                    <img src="3.jpg" alt="Баня с террасой" />
+                    <div class="overlay"></div>
+                    <div class="slide-content">
+                        <span class="tag">Уют и комфорт</span>
+                        <h1>Баня с <span>открытой</span> террасой</h1>
+                        <p>Просторная веранда с мебелью — идеальное место для отдыха.</p>
+                        <div class="btn-group">
+                            <a href="#" class="btn btn-primary" onclick="showPage('catalog')">Выбрать проект</a>
+                            <a href="#" class="btn btn-outline">Заказать звонок</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- СЛАЙД 4 -->
+                <div class="slide" data-index="3">
+                    <img src="4.jpg" alt="Баня у озера" />
+                    <div class="overlay"></div>
+                    <div class="slide-content">
+                        <span class="tag">Природа и релакс</span>
+                        <h1>Баня на берегу <span>озера</span></h1>
+                        <p>Идеальное место для восстановления сил. Красивый вид и чистый воздух.</p>
+                        <div class="btn-group">
+                            <a href="#" class="btn btn-primary" onclick="showPage('catalog')">Выбрать локацию</a>
+                            <a href="#" class="btn btn-outline">Смотреть фото</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- СЛАЙД 5 -->
+                <div class="slide" data-index="4">
+                    <img src="5.jpg" alt="Баня ночью" />
+                    <div class="overlay"></div>
+                    <div class="slide-content">
+                        <span class="tag">Магия света</span>
+                        <h1>Баня <span>ночью</span> с подсветкой</h1>
+                        <p>Атмосфера уюта и тепла. Вечерние посиделки у бани — лучшее завершение дня.</p>
+                        <div class="btn-group">
+                            <a href="#" class="btn btn-primary" onclick="showPage('catalog')">Посмотреть проекты</a>
+                            <a href="#" class="btn btn-outline">Заказать консультацию</a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="slider-btn prev" id="prevBtn">‹</button>
+                <button class="slider-btn next" id="nextBtn">›</button>
+                <div class="slider-dots" id="dots"></div>
+
+            </section>
+
+            <!-- FEATURES -->
+            <div class="container">
+                <div class="features-row animate-on-scroll">
+                    <div class="feature-item">
+                        <h4>Собственное производство</h4>
+                        <p>Контроль качества на всех этапах</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Фиксированная цена</h4>
+                        <p>Без скрытых расходов</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Монтаж за 1 день</h4>
+                        <p>Без стройки на участке</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Гарантия 15 лет</h4>
+                        <p>На все конструкции</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Круглогодично</h4>
+                        <p>Комфортно зимой и летом</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Масштабируемость</h4>
+                        <p>Добавляйте модули в будущем</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATALOG -->
+            <div class="container" style="margin-top:52px;">
+                <h2 class="section-title animate-on-scroll">Популярные <span>модели</span></h2>
+                <p class="section-sub animate-on-scroll delay-1">Выберите готовую баню под ваш бюджет</p>
+
+                <div class="catalog-grid">
+                    <div class="product-card animate-on-scroll delay-1">
+                        <div class="product-img" style="background-image: url('1.jpg');">
+                            <span class="product-badge">Хит</span>
+                        </div>
+                        <div class="product-body">
+                            <h3>Баня «Компакт» 3×3</h3>
+                            <p class="desc">Идеальна для дачи. Собирается за 4 часа.</p>
+                            <div class="specs">
+                                <span>9 м²</span>
+                                <span>Парная 4 м²</span>
+                                <span>Душевая 2 м²</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">850 000 ₽</span>
+                                <span class="old">1 200 000 ₽</span>
+                                <button class="btn-add" onclick="addToCart()">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card animate-on-scroll delay-2">
+                        <div class="product-img" style="background-image: url('3.jpg');">
+                            <span class="product-badge green">Скидка</span>
+                        </div>
+                        <div class="product-body">
+                            <h3>Баня «Стандарт» 4×4</h3>
+                            <p class="desc">Оптимальный выбор для семьи.</p>
+                            <div class="specs">
+                                <span>16 м²</span>
+                                <span>Парная 6 м²</span>
+                                <span>Комната отдыха 8 м²</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">1 250 000 ₽</span>
+                                <span class="old">1 800 000 ₽</span>
+                                <button class="btn-add" onclick="addToCart()">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card animate-on-scroll delay-3">
+                        <div class="product-img" style="background-image: url('5.jpg');">
+                            <span class="product-badge">Премиум</span>
+                        </div>
+                        <div class="product-body">
+                            <h3>Баня «Премиум» 5×4</h3>
+                            <p class="desc">Просторная баня с террасой.</p>
+                            <div class="specs">
+                                <span>20 м²</span>
+                                <span>Парная 8 м²</span>
+                                <span>Терраса 12 м²</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">1 950 000 ₽</span>
+                                <span class="old">2 500 000 ₽</span>
+                                <button class="btn-add" onclick="addToCart()">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEPS -->
+            <div class="container">
+                <h2 class="section-title animate-on-scroll">Как мы <span>работаем</span></h2>
+                <p class="section-sub animate-on-scroll delay-1">6 шагов до вашей готовой бани</p>
+
+                <div class="steps-grid">
+                    <div class="step animate-on-scroll delay-1">
+                        <span class="num">01</span>
+                        <h4>Заявка</h4>
+                        <p>Оставьте заявку</p>
+                    </div>
+                    <div class="step animate-on-scroll delay-2">
+                        <span class="num">02</span>
+                        <h4>Консультация</h4>
+                        <p>Выберем модель</p>
+                    </div>
+                    <div class="step animate-on-scroll delay-3">
+                        <span class="num">03</span>
+                        <h4>Подготовка участка</h4>
+                        <p>Фундамент и логистика</p>
+                    </div>
+                    <div class="step animate-on-scroll delay-4">
+                        <span class="num">04</span>
+                        <h4>Производство</h4>
+                        <p>На заводе</p>
+                    </div>
+                    <div class="step animate-on-scroll delay-5">
+                        <span class="num">05</span>
+                        <h4>Доставка</h4>
+                        <p>На ваш участок</p>
+                    </div>
+                    <div class="step animate-on-scroll delay-1">
+                        <span class="num">06</span>
+                        <h4>Монтаж</h4>
+                        <p>Установка и подключение</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <div class="container">
+                <div class="form-section animate-on-scroll">
+                    <div class="container">
+                        <div class="form-grid">
+                            <div>
+                                <h2>Получите каталог и <span>расчёт стоимости</span></h2>
+                                <p>Оставьте заявку — мы подберём оптимальную баню под ваш участок и бюджет</p>
+                            </div>
+                            <div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="+7 (999) 999-99-99" />
+                                    <button class="btn" onclick="alert('Спасибо! Мы свяжемся с вами.')">Заказать звонок</button>
+                                </div>
+                                <div class="privacy">Нажимая на кнопку, вы соглашаетесь с политикой конфиденциальности</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ============================================================
+        CATALOG
+        ============================================================ -->
+        <div id="catalog" class="page-content">
+            <div style="background:rgba(0,0,0,0.4); backdrop-filter:blur(12px); padding:40px 0; text-align:center; border-bottom:1px solid var(--border);">
+                <div class="container">
+                    <h1 style="font-size:36px; font-weight:700; color:#fff;">Каталог <span style="color:rgba(255,255,255,0.3); font-weight:300;">модульных бань</span></h1>
+                    <p style="color:rgba(255,255,255,0.35);">Все модели с ценами и характеристиками</p>
+                </div>
+            </div>
+            <div class="container" style="padding:50px 0; text-align:center; color:rgba(255,255,255,0.4); font-size:18px;">
+                Здесь будет полный каталог бань
+            </div>
+        </div>
+
+        <!-- ============================================================
+        PRODUCTION
+        ============================================================ -->
+        <div id="production" class="page-content">
+            <div style="background:rgba(0,0,0,0.4); backdrop-filter:blur(12px); padding:40px 0; text-align:center; border-bottom:1px solid var(--border);">
+                <div class="container">
+                    <h1 style="font-size:36px; font-weight:700; color:#fff;">Наше <span style="color:rgba(255,255,255,0.3); font-weight:300;">производство</span></h1>
+                    <p style="color:rgba(255,255,255,0.35);">Контроль качества на всех этапах</p>
+                </div>
+            </div>
+            <div class="container" style="padding:50px 0; text-align:center; color:rgba(255,255,255,0.4); font-size:18px;">
+                Здесь будет информация о производстве
+            </div>
+        </div>
+
+        <!-- ============================================================
+        REVIEWS
+        ============================================================ -->
+        <div id="reviews" class="page-content">
+            <div style="background:rgba(0,0,0,0.4); backdrop-filter:blur(12px); padding:40px 0; text-align:center; border-bottom:1px solid var(--border);">
+                <div class="container">
+                    <h1 style="font-size:36px; font-weight:700; color:#fff;">Отзывы <span style="color:rgba(255,255,255,0.3); font-weight:300;">владельцев</span></h1>
+                    <p style="color:rgba(255,255,255,0.35);">Реальные люди о наших банях</p>
+                </div>
+            </div>
+            <div class="container" style="padding:50px 0; text-align:center; color:rgba(255,255,255,0.4); font-size:18px;">
+                Здесь будут отзывы
+            </div>
+        </div>
+
+        <!-- ============================================================
+        CONTACTS
+        ============================================================ -->
+        <div id="contacts" class="page-content">
+            <div style="background:rgba(0,0,0,0.4); backdrop-filter:blur(12px); padding:40px 0; text-align:center; border-bottom:1px solid var(--border);">
+                <div class="container">
+                    <h1 style="font-size:36px; font-weight:700; color:#fff;">Контакты</h1>
+                    <p style="color:rgba(255,255,255,0.35);">Свяжитесь с нами любым удобным способом</p>
+                </div>
+            </div>
+            <div class="container" style="padding:50px 0; text-align:center; color:rgba(255,255,255,0.4); font-size:18px;">
+                Здесь будет информация о контактах
+            </div>
+        </div>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <footer>
+            <div class="container">
+                <div class="logo" onclick="showPage('home')">Модульные<span>Бани</span></div>
+
+                <div class="footer-social">
+                    <a href="#" title="Telegram">Telegram</a>
+                    <a href="#" title="VK">VK</a>
+                    <a href="#" title="WhatsApp">WhatsApp</a>
+                </div>
+
+                <div class="footer-links">
+                    <a onclick="showPage('home')">Главная</a>
+                    <a onclick="showPage('catalog')">Каталог</a>
+                    <a onclick="showPage('production')">Производство</a>
+                    <a onclick="showPage('reviews')">Отзывы</a>
+                    <a onclick="showPage('contacts')">Контакты</a>
+                </div>
+
+                <p>© 2026 Модульные Бани под ключ. Все права защищены.</p>
+            </div>
+        </footer>
+
+    </div>
+    <!-- ===== КОНЕЦ site-wrapper ===== -->
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // THEME
+        // ============================================================
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeUI(newTheme);
+        }
+
+        function updateThemeUI(theme) {
+            const mobileIcon = document.getElementById('mobileThemeIcon');
+            const mobileText = document.getElementById('mobileThemeText');
+
+            if (theme === 'light') {
+                mobileIcon.textContent = '☀';
+                mobileText.textContent = 'Светлая тема';
+            } else {
+                mobileIcon.textContent = '☽';
+                mobileText.textContent = 'Тёмная тема';
+            }
+        }
+
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+                updateThemeUI(saved);
+            }
+        })();
+
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+        // ============================================================
+        // CART
+        // ============================================================
+        let cartCount = 0;
+
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            document.getElementById('mobileCartCount').textContent = cartCount;
+
+            const cart = document.querySelector('.header-cart');
+            cart.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                cart.style.transform = 'scale(1)';
+            }, 300);
+
+            alert('Товар добавлен в корзину!');
+        }
+
+        // ============================================================
+        // BACK TO TOP
+        // ============================================================
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ============================================================
+        // NAVIGATION — МЕНЯЕТ ФОН И АКТИВНЫЙ ПУНКТ
+        // ============================================================
+        function showPage(pageId) {
+            document.body.setAttribute('data-page', pageId);
+
+            document.querySelectorAll('.page-content').forEach(function(p) {
+                p.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            document.querySelectorAll('#navLinks a').forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            document.querySelectorAll('#mobileMenu .mobile-link').forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            closeMobile();
+        }
+
+        // ============================================================
+        // HEADER SCROLL
+        // ============================================================
+        window.addEventListener('scroll', function() {
+            var header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================================
+        // MOBILE MENU
+        // ============================================================
+        var hamburger = document.getElementById('hamburgerBtn');
+        var mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMobile() {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        function closeMobile() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        hamburger.addEventListener('click', toggleMobile);
+
+        document.addEventListener('click', function(e) {
+            if (mobileMenu.classList.contains('open') &&
+                !mobileMenu.contains(e.target) &&
+                !hamburger.contains(e.target)) {
+                closeMobile();
+            }
+        });
+
+        // ============================================================
+        // SLIDER
+        // ============================================================
+        (function() {
+            var slides = document.querySelectorAll('.hero-slider .slide');
+            var total = slides.length;
+            var current = 0;
+            var interval = null;
+            var delay = 5000;
+
+            var dotsContainer = document.getElementById('dots');
+            for (var i = 0; i < total; i++) {
+                var dot = document.createElement('button');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.dataset.index = i;
+                dot.addEventListener('click', function() {
+                    goTo(parseInt(this.dataset.index));
+                    resetAuto();
+                });
+                dotsContainer.appendChild(dot);
+            }
+            var dots = dotsContainer.querySelectorAll('.dot');
+
+            function goTo(index) {
+                if (index < 0) index = total - 1;
+                if (index >= total) index = 0;
+                for (var i = 0; i < slides.length; i++) {
+                    slides[i].classList.remove('active');
+                }
+                slides[index].classList.add('active');
+                for (var j = 0; j < dots.length; j++) {
+                    dots[j].classList.remove('active');
+                }
+                dots[index].classList.add('active');
+                current = index;
+            }
+
+            function next() { goTo(current + 1); }
+            function prev() { goTo(current - 1); }
+
+            function startAuto() {
+                if (interval) clearInterval(interval);
+                interval = setInterval(next, delay);
+            }
+
+            function resetAuto() {
+                if (interval) { clearInterval(interval);
+                    startAuto(); }
+            }
+
+            document.getElementById('nextBtn').addEventListener('click', function() { next();
+                resetAuto(); });
+            document.getElementById('prevBtn').addEventListener('click', function() { prev();
+                resetAuto(); });
+
+            var slider = document.getElementById('heroSlider');
+            slider.addEventListener('mouseenter', function() { if (interval) clearInterval(interval); });
+            slider.addEventListener('mouseleave', function() { startAuto(); });
+
+            goTo(0);
+            startAuto();
+        })();
+
+        // ============================================================
+        // SCROLL ANIMATION
+        // ============================================================
+        (function() {
+            var elements = document.querySelectorAll('.animate-on-scroll');
+
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.10,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            elements.forEach(function(el) {
+                observer.observe(el);
+            });
+        })();
+    </script>
+
+</body>
+</html>
